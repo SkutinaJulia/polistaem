@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Подарочный сертификат на фотокнигу | Полистаем</title>
+<meta name="description" content="Сертификат на фотокнигу: выберите формат или номинал, получатель соберет книгу сам.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html">Полистаем<small>фотокниги от Сказочной мастерской</small></a>
+<nav><a href="index.html">Главная</a><a href="ceny.html">Стоимость</a><a href="sertifikaty.html" aria-current="page">Сертификаты</a><a href="klientam.html">Клиентам</a><a href="o-nas.html">О нас</a></nav>
+<a class="btn" href="zakaz.html">Собрать книгу</a>
+</div></header>
+<main>
+
+<section class="sky"><div class="wrap two">
+<div><h1>Подарите историю, которую напишут сами</h1><p>Сертификат подходит к любому формату. Если выбранная книга дороже номинала, получатель доплачивает разницу.</p></div>
+<div class="shot"><div class="ph" data-img="sertifikat"><span>подарочный сертификат в конверте</span></div></div>
+</div></section>
+<section><div class="wrap">
+<form id="cert" class="two" style="align-items:start">
+<div>
+<h2>Номинал</h2>
+<div class="opts"><label class="opt"><input type="radio" name="sum" value="4 990 ₽ (Маленькая)" ><b>4 990 ₽</b><span>на книгу «Маленькая», до 40 фото</span></label><label class="opt"><input type="radio" name="sum" value="6 690 ₽ (Семейная)" checked><b>6 690 ₽</b><span>на книгу «Семейная», до 80 фото</span></label><label class="opt"><input type="radio" name="sum" value="10 490 ₽ (Большая)" ><b>10 490 ₽</b><span>на книгу «Большая», до 150 фото</span></label></div>
+<label class="field">Кому подарок<input name="to" maxlength="40" placeholder="Например: маме"></label>
+<label class="field">Несколько слов на сертификате<textarea name="words" rows="3" maxlength="160"></textarea></label>
+</div>
+<div>
+<h2>Отправить заявку</h2>
+<p>Нажмите на мессенджер: текст заявки скопируется, останется вставить его в чат. Оплату и сам сертификат пришлем там же.</p>
+<div class="actions"><button type="button" class="btn" data-send="max">Отправить в MAX</button><button type="button" class="btn line" data-send="tg">Отправить в Telegram</button></div>
+<p class="status" role="status"></p>
+<textarea id="msg" readonly hidden></textarea>
+<h3 style="margin-top:32px">Вам подарили сертификат?</h3>
+<p>Соберите книгу в конструкторе и на последнем шаге впишите номер сертификата.</p>
+<a class="btn line" href="zakaz.html">Собрать книгу по сертификату</a>
+</div>
+</form>
+</div></section>
+
+<section class="night"><div class="wrap"><h2>Не знаете, с чего начать?</h2><p>Напишите, сколько у вас фото и по какому поводу книга. Подскажем формат и обложку.</p><div class="actions"><a class="btn gold" href="https://max.ru/u/f9LHodD0cOINVKhJmPlz1b4Wtcmq1clIBzPzFyheK7rqvimtDSrtluoEJv0" target="_blank" rel="noopener">Написать в MAX</a> <a class="btn line" href="https://t.me/skazki_pro_rebenka" target="_blank" rel="noopener">Написать в Telegram</a></div></div></section>
+</main>
+<footer><div class="wrap">
+<div><div class="logo">Полистаем</div><p>Фотокниги о людях, местах и днях, которые хочется помнить.</p><p>ИП Скутина Юлия Владимировна<br>ИНН 450147067141</p></div>
+<div><a href="index.html">Главная</a><a href="ceny.html">Стоимость</a><a href="sertifikaty.html">Сертификаты</a><a href="klientam.html">Клиентам</a><a href="o-nas.html">О нас</a><a href="zakaz.html">Собрать книгу</a></div>
+<div><a href="https://max.ru/u/f9LHodD0cOINVKhJmPlz1b4Wtcmq1clIBzPzFyheK7rqvimtDSrtluoEJv0" target="_blank" rel="noopener">MAX</a><a href="https://t.me/skazki_pro_rebenka" target="_blank" rel="noopener">Telegram</a><a href="https://skutinadirect.ru/skazki/">Сказки на заказ</a></div>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
