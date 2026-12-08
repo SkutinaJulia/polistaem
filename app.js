@@ -84,6 +84,9 @@ if (form) {
     if (copies > 1) lines.push([`Еще экземпляров: ${copies - 1}`, (copies - 1) * one * 0.8]);
     return {
       format, layout, qr, copies, lines,
+      photos: f.get("path") === "sam" ? ["расставлю по порядку, пришлю архив"]
+        : ["соберите за меня", f.get("link").trim() && "ссылка: " + f.get("link").trim(), f.get("about").trim() && "о чем: " + f.get("about").trim(),
+          f.get("order") && "порядок: " + f.get("order"), f.get("main").trim() && "крупно: " + f.get("main").trim()].filter(Boolean),
       cover: f.get("ownCover") ? "своя, по пожеланиям" : f.get("cover"),
       title: f.get("title").trim(), sub: f.get("sub").trim(),
       sum: lines.reduce((s, l) => s + l[1], 0),
@@ -120,6 +123,8 @@ if (form) {
     }));
     $("#total").textContent = rub(t.total);
     $("#moreText").hidden = current().layout.id !== "text";
+    $$("[data-path]", form).forEach((box) => (box.hidden = box.dataset.path !== form.elements.path.value));
+    $("#toOrder").href = "rasstanovka.html?format=" + current().format.id;
     $("#cart").replaceChildren(...t.books.map((b, i) => {
       const row = document.createElement("div");
       row.className = "row";
@@ -145,6 +150,8 @@ if (form) {
       if (i === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
       b.disabled = i > reached;
     });
+    const ribbon = tabs[cur].parentElement; // на телефоне держим текущий шаг на виду
+    ribbon.scrollLeft = tabs[cur].offsetLeft - tabs[0].offsetLeft - (ribbon.clientWidth - tabs[cur].offsetWidth) / 2;
     $("[data-step='-1']").style.visibility = cur ? "visible" : "hidden";
     $("[data-step='1']").hidden = cur === steps.length - 1;
     $(".status", form).textContent = "";
@@ -159,7 +166,7 @@ if (form) {
         `Обложка: ${b.cover}`);
       if (b.title) out.push(`Надпись: ${b.title}`);
       if (b.sub) out.push(`Снизу: ${b.sub}`);
-      out.push(`Верстка: ${b.layout.name}`);
+      out.push(`Фото: ${b.photos.join("; ")}`, `Верстка: ${b.layout.name}`);
       if (b.qr) out.push(`Видео по QR: ${b.qr}`);
       out.push(`Экземпляров: ${b.copies}`, `Стоимость: ${rub(b.sum)}`);
     });
@@ -186,7 +193,7 @@ if (form) {
   tabs.forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
   $("#addBook").addEventListener("click", () => {
     done.push(current());
-    ["title", "sub"].forEach((n) => (form.elements[n].value = ""));
+    ["title", "sub", "link", "about", "order", "main"].forEach((n) => (form.elements[n].value = ""));
     form.elements.qr.value = "0";
     form.elements.copies.value = "1";
     render();

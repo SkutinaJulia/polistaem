@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Расставьте фото по порядку | Полистаем</title>
+<meta name="description" content="Пронумеруйте фото для книги нажатием и скачайте один архив.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html">Полистаем<small>фотокниги от Сказочной мастерской</small></a>
+<nav><a href="index.html">Главная</a><a href="ceny.html">Стоимость</a><a href="sertifikaty.html">Сертификаты</a><a href="klientam.html">Клиентам</a><a href="o-nas.html">О нас</a></nav>
+<a class="btn" href="zakaz.html">Собрать книгу</a>
+</div></header>
+<main>
+
+<section id="sort"><div class="wrap">
+<h1>Расставьте фото по порядку</h1>
+<p>Добавьте снимки и нажимайте на них в том порядке, как они должны идти в книге. Фото никуда не отправляются: они остаются на вашем устройстве.</p>
+<div class="actions"><label class="btn" tabindex="0" id="addLabel">Добавить фото<input type="file" id="files" accept="image/*" multiple hidden></label>
+<button type="button" class="btn line" id="all">Пронумеровать все как есть</button>
+<button type="button" class="btn line" id="clear">Начать заново</button></div>
+<label class="field" style="margin-top:24px;max-width:420px">Формат книги<select id="format"><option value="rasskaz" >Маленькая: до 40 фото, 12 разворотов</option><option value="povest" selected>Семейная: до 80 фото, 20 разворотов</option><option value="roman" >Большая: до 150 фото, 40 разворотов</option></select></label>
+<p class="status" id="count" role="status"></p>
+<div class="pool" id="pool"></div>
+<div id="result" hidden>
+<h2>Черновик книги</h2>
+<p>Страницы складываются сами: крупные фото по одному, остальные по два. Ничего не обрезается. Окончательный макет сделаем мы и покажем вам.</p>
+<div id="coverBox" class="cover-box"></div>
+<div id="book"></div>
+<h2 style="margin-top:40px">Отправить нам</h2>
+<p>1. Скачайте архив: фото в нем уже пронумерованы.<br>2. Загрузите его на Яндекс Диск или отправьте нам в мессенджер файлом.</p>
+<div class="actions"><button type="button" class="btn" id="zip">Скачать архив</button><button type="button" class="btn line" data-send="max">Написать в MAX</button><button type="button" class="btn line" data-send="tg">Написать в Telegram</button></div>
+<p class="status" role="status"></p>
+<textarea id="msg" readonly hidden></textarea>
+</div>
+<dialog id="pick"><img alt=""><div class="chips" id="marks"></div>
+<label class="field">Подпись к фото<input id="caption" maxlength="120" placeholder="Необязательно"></label>
+<div class="chips"><button type="button" class="chip" data-move="-1">Раньше</button><button type="button" class="chip" data-move="1">Позже</button><button type="button" class="chip" id="unpick">Убрать из книги</button></div>
+<button type="button" class="btn" id="ok">Готово</button></dialog>
+</div></section>
+<script src="app.js"></script>
+<script src="poryadok.js"></script>
+
+
+</main>
+<footer><div class="wrap">
+<div><div class="logo">Полистаем</div><p>Фотокниги о людях, местах и днях, которые хочется помнить.</p><p>ИП Скутина Юлия Владимировна<br>ИНН 450147067141</p></div>
+<div><a href="index.html">Главная</a><a href="ceny.html">Стоимость</a><a href="sertifikaty.html">Сертификаты</a><a href="klientam.html">Клиентам</a><a href="o-nas.html">О нас</a><a href="zakaz.html">Собрать книгу</a></div>
+<div><a href="https://max.ru/u/f9LHodD0cOINVKhJmPlz1b4Wtcmq1clIBzPzFyheK7rqvimtDSrtluoEJv0" target="_blank" rel="noopener">MAX</a><a href="https://t.me/skazki_pro_rebenka" target="_blank" rel="noopener">Telegram</a><a href="https://skutinadirect.ru/skazki/">Сказки на заказ</a></div>
+</div></footer>
+
+</body>
+</html>

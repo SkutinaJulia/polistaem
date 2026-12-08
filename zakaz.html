@@ -20,7 +20,7 @@
 
 <section><div class="wrap">
 <h1>Соберите свою книгу</h1>
-<div class="ribbon"><button type="button" data-go="0">1. Формат</button><button type="button" data-go="1">2. Обложка</button><button type="button" data-go="2">3. Верстка</button><button type="button" data-go="3">4. Дополнения</button><button type="button" data-go="4">5. Заказ</button></div>
+<div class="ribbon"><button type="button" data-go="0">1. Формат</button><button type="button" data-go="1">2. Обложка</button><button type="button" data-go="2">3. Фото</button><button type="button" data-go="3">4. Верстка</button><button type="button" data-go="4">5. Дополнения</button><button type="button" data-go="5">6. Заказ</button></div>
 <div class="builder">
 <form id="order" onsubmit="return false">
 <div class="step"><h2>Формат</h2><div class="opts"><label class="opt"><input type="radio" name="format" value="rasskaz" ><b>Маленькая</b><span>до 40 фото, 12 разворотов</span><span class="cost">4 990 ₽</span></label><label class="opt"><input type="radio" name="format" value="povest" checked><b>Семейная</b><span>до 80 фото, 20 разворотов</span><span class="cost">6 690 ₽</span></label><label class="opt"><input type="radio" name="format" value="roman" ><b>Большая</b><span>до 150 фото, 40 разворотов</span><span class="cost">10 490 ₽</span></label></div></div>
@@ -32,6 +32,22 @@
 <label class="field">Надпись на обложке<input name="title" maxlength="24" placeholder="Как в примере или своя"></label>
 <label class="field">Год или подпись снизу<input name="sub" maxlength="24" placeholder="2026"></label>
 </div>
+
+<div class="step" hidden><h2>Как быть с фото</h2>
+<div class="opts">
+<label class="opt"><input type="radio" name="path" value="za" checked><b>Соберите за меня</b><span>Присылаете все фото как есть. Отберем и расставим сами.</span></label>
+<label class="opt"><input type="radio" name="path" value="sam"><b>Расставлю по порядку</b><span>Нажимаете на фото по очереди. Переименовывать не нужно.</span></label>
+</div>
+<div data-path="za">
+<label class="field">Ссылка на папку с фото, если уже есть<input name="link" maxlength="200" placeholder="Яндекс Диск или другое облако. Можно прислать позже"></label>
+<label class="field">Про кого или про что книга<input name="about" maxlength="120" placeholder="Например: наш первый год с дочкой"></label>
+<label class="field">В каком порядке расставить<select name="order"><option value="">на ваш вкус</option><option>по датам</option><option>по поездкам и событиям</option></select></label>
+<label class="field">Какое фото обязательно крупно или на обложку<input name="main" maxlength="120" placeholder="Например: мы на причале"></label>
+</div>
+<div data-path="sam" hidden>
+<p>Откроется отдельная страница: добавите фото, пронумеруете их нажатием и скачаете один архив. Фото остаются на вашем устройстве, пока вы сами их не отправите.</p>
+<a class="btn" id="toOrder" href="rasstanovka.html" target="_blank">Расставить фото</a>
+</div></div>
 
 <div class="step" hidden><h2>Верстка</h2><div class="opts"><label class="opt"><input type="radio" name="layout" value="std" checked><b>Стандарт</b><span>Спокойная верстка, где главные только ваши фото</span><span class="cost">входит в цену</span></label><label class="opt"><input type="radio" name="layout" value="text" ><b>С подписями</b><span>Фото с датами и короткими историями. 5 подписей включены, следующие за доплату</span><span class="cost">входит в цену</span></label><label class="opt"><input type="radio" name="layout" value="own" ><b>Своя верстка</b><span>Дизайн по вашим примерам и пожеланиям</span><span class="cost">+2 000 ₽</span></label></div>
 <label class="check" id="moreText" hidden><input type="checkbox" name="moreText">Подписей будет больше пяти, +1 000 ₽</label></div>
